@@ -1,0 +1,5 @@
+# PII Redactor — build-time dependencies (not shipped in the app bundle)
+# Install on the build machine only:  pip install -r requirements-build.txt
+
+pyinstaller>=6.3.0
+pyinstaller-hooks-contrib>=2024.1

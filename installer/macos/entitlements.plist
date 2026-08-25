@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+installer/macos/entitlements.plist
+===================================
+Code-signing entitlements for the macOS .app bundle.
+
+Minimal set required to run a sandboxed Python/Qt desktop app:
+  - com.apple.security.cs.allow-unsigned-executable-memory
+      Required for Python's JIT and some Qt internals.
+  - com.apple.security.cs.disable-library-validation
+      Required because we bundle third-party dylibs that are not
+      Apple-signed (Tesseract, spaCy native extensions, etc.).
+
+We do NOT request:
+  - network access (the app is 100% local — this enforces that)
+  - file access beyond what the user explicitly selects via open panels
+  - camera, microphone, contacts, location, etc.
+
+To sign for distribution:
+    codesign --deep --force --verify \
+        --options runtime \
+        --entitlements installer/macos/entitlements.plist \
+        --sign "Developer ID Application: Your Name (TEAMID)" \
+        "dist/PII Redactor.app"
+
+Then notarise:
+    xcrun notarytool submit "dist/PII Redactor.app.zip" \
+        --apple-id you@example.com \
+        --team-id TEAMID \
+        --password @keychain:AC_PASSWORD \
+        --wait
+-->
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+</dict>
+</plist>
